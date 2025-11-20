@@ -1,0 +1,659 @@
+/* Contenedor principal que ocupa toda la pantalla */
+.auth-container {
+  /* Establecemos el alto mínimo a toda la ventana */
+  min-height: 100vh;
+  width: 100%;
+
+  /* Usamos flexbox para centrar el contenido */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Agregamos padding para dispositivos móviles */
+  padding: 20px;
+
+  /* Gradiente de fondo atractivo con animación sutil */
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+
+  /* Aseguramos que el contenedor sea responsivo */
+  box-sizing: border-box;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Tarjeta principal de autenticación */
+.auth-card {
+  /* Definimos el ancho máximo y lo hacemos responsivo */
+  max-width: 450px;
+  width: 100%;
+
+  /* Fondo blanco con transparencia para efecto moderno */
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  /* Bordes redondeados */
+  border-radius: 25px;
+
+  /* Sombra suave para profundidad */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+
+  /* Espaciado interno */
+  padding: 45px 35px;
+
+  /* Animación suave al aparecer */
+  animation: slideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Borde sutil */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  /* Overflow para contenido interno */
+  overflow: hidden;
+}
+
+/* Animación de entrada de la tarjeta */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sección del encabezado */
+.auth-header {
+  text-align: center;
+  margin-bottom: 35px;
+
+  /* Animación de fade-in */
+  animation: fadeIn 0.8s ease-out 0.1s backwards;
+}
+
+/* Icono/logo de la aplicación */
+.logo {
+  font-size: 70px;
+  margin-bottom: 20px;
+
+  /* Animación de rotación sutil */
+  animation: bounce 2.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+
+  /* Filtro de sombra para profundidad */
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.1));
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-15px);
+  }
+  60% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Título principal */
+.title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 12px 0;
+
+  /* Gradiente en el texto */
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  /* Espaciado de letras */
+  letter-spacing: -0.5px;
+}
+
+/* Subtítulo */
+.subtitle {
+  font-size: 16px;
+  color: #718096;
+  margin: 0;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* Contenido principal */
+.auth-content {
+  margin-bottom: 35px;
+}
+
+/* Sección de descripción */
+.description {
+  margin-bottom: 35px;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+  border-radius: 16px;
+  border: 1px solid rgba(102, 126, 234, 0.15);
+
+  /* Animación */
+  animation: slideIn 0.8s ease-out 0.2s backwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.description h2 {
+  font-size: 20px;
+  color: #2d3748;
+  margin: 0 0 18px 0;
+  font-weight: 700;
+
+  /* Gradiente sutil */
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Lista de características */
+.features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  /* Animación escalonada */
+  animation: fadeIn 0.8s ease-out 0.3s backwards;
+}
+
+.features-list li {
+  padding: 10px 0;
+  color: #4a5568;
+  font-size: 14px;
+  line-height: 1.7;
+
+  /* Transición suave */
+  transition: transform 0.3s ease, color 0.3s ease;
+
+  /* Posición relativa para animación */
+  position: relative;
+  padding-left: 25px;
+}
+
+.features-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.features-list li:hover {
+  transform: translateX(5px);
+  color: #2d3748;
+}
+
+/* Sección de acciones de autenticación */
+.auth-actions {
+  text-align: center;
+  margin-bottom: 25px;
+
+  /* Animación */
+  animation: fadeIn 0.8s ease-out 0.4s backwards;
+}
+
+/* Botón principal de Google */
+.google-btn {
+  /* Tamaño y espaciado */
+  width: 100%;
+  padding: 16px 22px;
+
+  /* Eliminamos estilos por defecto del botón */
+  border: none;
+  border-radius: 14px;
+
+  /* Tipografía */
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  /* Colores mejorados */
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+  color: #2d3748;
+  border: 2px solid #e2e8f0;
+
+  /* Efectos visuales */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+
+  /* Cursor y transiciones suaves */
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Flexbox para alinear contenido */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  /* Posicionamiento relativo para efectos */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pseudo-elemento para efecto hover */
+.google-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+/* Efectos hover del botón */
+.google-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  border-color: #cbd5e0;
+}
+
+.google-btn:hover:not(:disabled)::before {
+  left: 100%;
+}
+
+/* Estado activo del botón */
+.google-btn:active:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Estado deshabilitado */
+.google-btn:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Estado de carga */
+.google-btn.loading {
+  pointer-events: none;
+}
+
+/* Focus state para accesibilidad */
+.google-btn:focus-visible {
+  outline: 3px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Icono de Google */
+.google-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  /* Transición suave */
+  transition: transform 0.3s ease;
+}
+
+.google-btn:hover:not(:disabled) .google-icon {
+  transform: scale(1.1);
+}
+
+/* Spinner de carga */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(102, 126, 234, 0.2);
+  border-top: 3px solid #667eea;
+  border-right: 3px solid #764ba2;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Texto del botón */
+.btn-text {
+  flex: 1;
+  font-weight: 700;
+}
+
+/* Mensaje de error */
+.error-message {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #fed7d7 0%, #fecaca 100%);
+  color: #c53030;
+  border-radius: 12px;
+  font-size: 14px;
+  text-align: center;
+  border: 1px solid #feb2b2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  /* Animación de aparición */
+  animation: slideDown 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Sombra sutil */
+  box-shadow: 0 4px 12px rgba(197, 48, 48, 0.1);
+}
+
+.error-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.error-text {
+  flex: 1;
+  line-height: 1.4;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sección de información */
+.info-section {
+  text-align: center;
+
+  /* Animación */
+  animation: fadeIn 0.8s ease-out 0.5s backwards;
+}
+
+.info-text {
+  font-size: 13px;
+  color: #a0aec0;
+  line-height: 1.6;
+  margin: 0;
+
+  /* Estilo de tipografía */
+  font-weight: 500;
+}
+
+/* Footer del componente */
+.auth-footer {
+  text-align: center;
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 2px solid rgba(102, 126, 234, 0.15);
+
+  /* Animación */
+  animation: fadeIn 0.8s ease-out 0.6s backwards;
+}
+
+.auth-footer p {
+  margin: 0;
+  font-size: 13px;
+  color: #718096;
+  line-height: 1.7;
+}
+
+.auth-footer strong {
+  color: #4a5568;
+  font-weight: 700;
+
+  /* Gradiente en el texto */
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.auth-footer small {
+  font-size: 12px;
+  color: #a0aec0;
+}
+
+/* Responsive design para móviles */
+@media (max-width: 640px) {
+  .auth-container {
+    padding: 16px;
+  }
+
+  .auth-card {
+    padding: 32px 24px;
+    border-radius: 20px;
+  }
+
+  .logo {
+    font-size: 56px;
+    margin-bottom: 16px;
+  }
+
+  .title {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .description {
+    padding: 16px;
+    margin-bottom: 28px;
+  }
+
+  .description h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+
+  .features-list li {
+    font-size: 13px;
+    padding: 8px 0;
+    padding-left: 22px;
+  }
+
+  .google-btn {
+    padding: 14px 18px;
+    font-size: 15px;
+    gap: 10px;
+    border-radius: 12px;
+  }
+
+  .info-text {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .auth-footer {
+    margin-top: 28px;
+    padding-top: 20px;
+  }
+
+  .auth-footer p {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 24px 18px;
+  }
+
+  .logo {
+    font-size: 48px;
+    margin-bottom: 12px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+
+  .description {
+    padding: 12px;
+    margin-bottom: 24px;
+  }
+
+  .features-list li {
+    font-size: 12px;
+    padding: 6px 0;
+    padding-left: 20px;
+  }
+
+  .google-btn {
+    padding: 12px 16px;
+    font-size: 14px;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .error-message {
+    font-size: 12px;
+    padding: 12px 14px;
+  }
+
+  .info-text {
+    font-size: 11px;
+  }
+
+  .auth-footer {
+    margin-top: 24px;
+    padding-top: 16px;
+  }
+
+  .auth-footer p {
+    font-size: 11px;
+  }
+
+  .auth-footer small {
+    font-size: 10px;
+  }
+}
+
+/* Tablet layout optimization */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .auth-card {
+    max-width: 500px;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+}
+
+/* Tema oscuro (opcional) */
+@media (prefers-color-scheme: dark) {
+  .auth-container {
+    background: linear-gradient(-45deg, #1a202c, #2d3748, #1a202c, #2d3748);
+    background-size: 400% 400%;
+  }
+
+  .auth-card {
+    background: rgba(26, 32, 44, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+  }
+
+  .title,
+  .description h2 {
+    color: #f7fafc;
+  }
+
+  .subtitle {
+    color: #cbd5e0;
+  }
+
+  .description {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+    border-color: rgba(102, 126, 234, 0.25);
+  }
+
+  .features-list li {
+    color: #cbd5e0;
+  }
+
+  .google-btn {
+    background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+    color: #f7fafc;
+    border-color: #4a5568;
+  }
+
+  .google-btn:hover:not(:disabled) {
+    border-color: #718096;
+    box-shadow: 0 12px 28px rgba(102, 126, 234, 0.2);
+  }
+
+  .error-message {
+    background: linear-gradient(135deg, rgba(200, 48, 48, 0.2) 0%, rgba(200, 48, 48, 0.1) 100%);
+    border-color: rgba(200, 48, 48, 0.3);
+    color: #fc8181;
+  }
+
+  .info-text {
+    color: #a0aec0;
+  }
+
+  .auth-footer {
+    border-top-color: rgba(102, 126, 234, 0.15);
+  }
+
+  .auth-footer p {
+    color: #cbd5e0;
+  }
+
+  .auth-footer strong {
+    color: #e2e8f0;
+  }
+
+  .auth-footer small {
+    color: #a0aec0;
+  }
+}
